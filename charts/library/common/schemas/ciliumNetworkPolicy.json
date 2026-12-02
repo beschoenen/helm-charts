@@ -14,7 +14,7 @@
       "properties": {
         "enabled": {
           "description": "Set to false to disable the CiliumNetworkPolicy.",
-          "type": "boolean",
+          "$ref": "definitions.json#/$defs/enabled",
           "default": true
         },
         "type": {

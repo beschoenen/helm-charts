@@ -13,7 +13,7 @@
       "properties": {
         "enabled": {
           "description": "Set to false to disable the Ingress.",
-          "type": "boolean",
+          "$ref": "definitions.json#/$defs/enabled",
           "default": true
         },
         "annotations": {

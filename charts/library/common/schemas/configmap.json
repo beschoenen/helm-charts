@@ -13,7 +13,7 @@
       "properties": {
         "enabled": {
           "description": "Set to false to disable the ConfigMap.",
-          "type": "boolean",
+          "$ref": "definitions.json#/$defs/enabled",
           "default": true
         },
         "includeInChecksum": {

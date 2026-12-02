@@ -32,7 +32,7 @@
       "properties": {
         "enabled": {
           "description": "Set to false to disable the controller.",
-          "type": "boolean",
+          "$ref": "definitions.json#/$defs/enabled",
           "default": true
         },
         "type": {
@@ -543,7 +543,7 @@
       ],
       "properties": {
         "enabled": {
-          "type": "boolean",
+          "$ref": "definitions.json#/$defs/enabled",
           "default": true
         },
         "accessMode": {

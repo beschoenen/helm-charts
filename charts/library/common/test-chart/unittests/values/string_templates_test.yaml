@@ -223,3 +223,81 @@ tests:
       - equal:
           path: spec.target.template.data.connection
           value: "postgres://{{ .username }}:{{ .password }}@database"
+
+  - it: casts a templated enabled that renders false to a boolean
+    set:
+      mode: plex
+      service:
+        main:
+          controller: main
+          ports:
+            http:
+              port: 8080
+        webdav:
+          enabled: '{{ ne .Values.mode "plex" }}'
+          controller: main
+          ports:
+            http:
+              port: 8081
+    documentSelector:
+      path: kind
+      value: Service
+    asserts:
+      - equal:
+          path: metadata.name
+          value: release-name
+
+  - it: treats a templated enabled that renders empty as disabled
+    set:
+      mode: plex
+      controllers:
+        webdav:
+          enabled: '{{ if ne .Values.mode "plex" }}true{{ end }}'
+          containers:
+            main:
+              image:
+                repository: ghcr.io/mendhak/http-https-echo
+                tag: 31
+    documentSelector:
+      path: kind
+      value: Deployment
+    asserts:
+      - equal:
+          path: metadata.name
+          value: release-name
+
+  - it: keeps a resource whose templated enabled renders true
+    set:
+      mode: webdav
+      controllers:
+        webdav:
+          enabled: '{{ ne .Values.mode "plex" }}'
+          containers:
+            main:
+              image:
+                repository: ghcr.io/mendhak/http-https-echo
+                tag: 31
+    documentSelector:
+      path: metadata.name
+      value: release-name-webdav
+    asserts:
+      - isKind:
+          of: Deployment
+
+  - it: leaves an env var named enabled as a string
+    set:
+      controllers:
+        main:
+          containers:
+            main:
+              env:
+                enabled: '{{ ne "a" "b" }}'
+    documentSelector:
+      path: $[?(@.kind == "Deployment")].metadata.name
+      value: release-name
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: enabled
+            value: "true"

@@ -13,7 +13,7 @@
       "properties": {
         "enabled": {
           "description": "Set to false to disable the Service.",
-          "type": "boolean",
+          "$ref": "definitions.json#/$defs/enabled",
           "default": true
         },
         "annotations": {
@@ -144,7 +144,7 @@
       "properties": {
         "enabled": {
           "description": "Set to false to disable the port.",
-          "type": "boolean",
+          "$ref": "definitions.json#/$defs/enabled",
           "default": true
         },
         "primary": {

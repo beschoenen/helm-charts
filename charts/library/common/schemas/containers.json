@@ -8,7 +8,7 @@
       "properties": {
         "enabled": {
           "description": "Set to false to disable the container.",
-          "type": "boolean",
+          "$ref": "definitions.json#/$defs/enabled",
           "default": true
         },
         "args": {
@@ -299,7 +299,7 @@
       "properties": {
         "enabled": {
           "description": "Enable/disable this probe.",
-          "type": "boolean",
+          "$ref": "definitions.json#/$defs/enabled",
           "default": false
         },
         "custom": {

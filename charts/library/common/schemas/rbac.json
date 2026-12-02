@@ -12,7 +12,7 @@
       "unevaluatedProperties": false,
       "properties": {
         "enabled": {
-          "type": "boolean",
+          "$ref": "definitions.json#/$defs/enabled",
           "default": true,
           "description": "Set to false to disable the Role or ClusterRole."
         },
@@ -51,7 +51,7 @@
       "unevaluatedProperties": false,
       "properties": {
         "enabled": {
-          "type": "boolean",
+          "$ref": "definitions.json#/$defs/enabled",
           "default": true,
           "description": "Set to false to disable the RoleBinding or ClusterRoleBinding."
         },

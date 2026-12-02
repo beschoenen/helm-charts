@@ -62,9 +62,31 @@ ExternalSecret target template data is intentionally deferred for downstream eva
         {{- end -}}
         {{- $result = $rendered -}}
       {{- end -}}
+      {{- /* tpl always returns a string, and a non-empty "false" is truthy, so a templated enabled flag is cast back to a boolean. */ -}}
+      {{- if and (ne $result $value) (gt (len $path) 0) (eq (last $path) "enabled") (not (include "bjw-s.common.values.inFreeFormMap" $path)) -}}
+        {{- $normalized := $result | trim | lower -}}
+        {{- if eq $normalized "true" -}}
+          {{- $result = true -}}
+        {{- else if has $normalized (list "false" "") -}}
+          {{- $result = false -}}
+        {{- end -}}
+      {{- end -}}
     {{- end -}}
   {{- end -}}
   {{- toJson (dict "value" $result) -}}
+{{- end -}}
+
+{{/*
+Whether a values path runs through a map whose keys are user data rather than chart settings,
+where an "enabled" key is just a name and its value must stay a string.
+*/}}
+{{- define "bjw-s.common.values.inFreeFormMap" -}}
+  {{- range $segment := initial . -}}
+    {{- if has $segment (list "env" "data" "stringData" "annotations" "labels" "extraSelectorLabels") -}}
+      {{- print "true" -}}
+      {{- break -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 
 {{- define "bjw-s.common.values.init" -}}

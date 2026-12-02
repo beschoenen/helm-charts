@@ -6,7 +6,7 @@
       "properties": {
         "enabled": {
           "description": "Set to false to disable the persistence item.",
-          "type": "boolean",
+          "$ref": "definitions.json#/$defs/enabled",
           "default": true
         },
         "globalMounts": {

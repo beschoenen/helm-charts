@@ -13,7 +13,7 @@
       "properties": {
         "enabled": {
           "description": "Set to false to disable the Route.",
-          "type": "boolean",
+          "$ref": "definitions.json#/$defs/enabled",
           "default": true
         },
         "annotations": {
@@ -33,7 +33,7 @@
           "properties": {
             "enabled": {
               "description": "Set to false to disable automatic ReferenceGrant generation.",
-              "type": "boolean",
+              "$ref": "definitions.json#/$defs/enabled",
               "default": true
             }
           },

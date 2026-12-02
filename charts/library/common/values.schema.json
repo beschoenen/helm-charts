@@ -133,7 +133,7 @@
       "type": "object",
       "properties": {
         "enabled": {
-          "type": "boolean",
+          "$ref": "schemas/definitions.json#/$defs/enabled",
           "default": false
         },
         "basePath": {
@@ -216,7 +216,7 @@
       "type": "object",
       "properties": {
         "enabled": {
-          "type": "boolean",
+          "$ref": "schemas/definitions.json#/$defs/enabled",
           "default": false
         },
         "basePath": {
